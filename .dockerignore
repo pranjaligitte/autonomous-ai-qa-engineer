@@ -1,0 +1,14 @@
+node_modules
+backend/node_modules
+frontend/node_modules
+demo-app/node_modules
+backend/dist
+frontend/dist
+demo-app/dist
+backend/.env
+.env
+backend/storage/artifacts/*
+!backend/storage/artifacts/.gitkeep
+.git
+.DS_Store
+*.log

@@ -1,0 +1,29 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!backend/.env.example
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+build/
+coverage/
+
+# Logs and caches
+*.log
+.cache/
+.npm/
+
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Generated runtime artifacts
+backend/storage/artifacts/*
+!backend/storage/artifacts/.gitkeep
+*.tsbuildinfo

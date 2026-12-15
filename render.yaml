@@ -1,0 +1,62 @@
+databases:
+  - name: autonomous-qa-db
+    databaseName: autonomous_qa
+    user: autonomous_qa
+    plan: free
+
+services:
+  # Service 1: Autonomous AI QA Engineer (Backend API + Frontend UI + Playwright Chromium)
+  - type: web
+    name: autonomous-ai-qa
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: SERVE_FRONTEND
+        value: "true"
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: autonomous-qa-db
+          property: connectionString
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: PLAYWRIGHT_HEADLESS
+        value: "true"
+      - key: EXPLORATION_MAX_PAGES
+        value: "5"
+      - key: EXPLORATION_TIMEOUT_MS
+        value: "20000"
+      - key: ACTION_TIMEOUT_MS
+        value: "8000"
+      - key: MAX_ACTIONS_PER_TEST
+        value: "25"
+      - key: TEST_RUN_TIMEOUT_MS
+        value: "180000"
+      - key: ALLOW_LOCAL_DEMO_TESTING
+        value: "false"
+      - key: ALLOWED_LOCAL_ORIGINS
+        value: ""
+
+  # Service 2: Standalone Student Attendance Portal Demo Target (Independent Public URL)
+  - type: web
+    name: student-attendance-demo
+    runtime: docker
+    dockerfilePath: ./demo-app/Dockerfile
+    dockerContext: ./demo-app
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
