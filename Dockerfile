@@ -16,7 +16,7 @@ COPY backend/package.json ./backend/package.json
 COPY frontend/package.json ./frontend/package.json
 COPY demo-app/package.json ./demo-app/package.json
 
-RUN npm ci
+RUN npm ci --include=dev
 
 # Copy application source
 COPY backend ./backend
